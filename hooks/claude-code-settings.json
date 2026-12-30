@@ -1,0 +1,20 @@
+{
+  "_comment": "Merge into ~/.claude/settings.json (remove this _comment key). Requires agent-pet on PATH: pipx install agent-pet",
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "", "hooks": [
+        { "type": "command", "command": "agent-pet set working >/dev/null 2>&1 || true" }
+      ] }
+    ],
+    "Notification": [
+      { "matcher": "", "hooks": [
+        { "type": "command", "command": "agent-pet set waiting 'needs you' >/dev/null 2>&1 || true" }
+      ] }
+    ],
+    "Stop": [
+      { "matcher": "", "hooks": [
+        { "type": "command", "command": "agent-pet set done >/dev/null 2>&1 || true" }
+      ] }
+    ]
+  }
+}
